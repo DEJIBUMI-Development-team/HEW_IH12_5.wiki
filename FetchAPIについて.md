@@ -11,7 +11,7 @@ fetch()はグローバルのメソッドであり、ネットワークからリ�
 `fetch(resource, option)`
 引数は以下の通りである。
 ## サンプルコード
-`
+```
 //js側
 data = {"a": 1, "b": 2};
 fetch("./request.php", {
@@ -31,9 +31,9 @@ fetch("./request.php", {
 .catch((error) =>{
   console.error("Error", error);
 });
-`
+```
 
-`
+```
 // ./request.php
 $raw = file_get_contents('php://input'); 
 $data = json_decode($raw); // json形式をphp変数に変換
@@ -42,7 +42,7 @@ $res = $data; // やりたい処理
 
 // echoすると返せる
 echo json_encode($res); // json形式にして返す
-`
+```
 
 
 
