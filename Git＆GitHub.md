@@ -1,137 +1,164 @@
-# Git GitHubの使い方 -How to use git and git hub-
-以下に使用方法を記載する。
-ファイル取り込み～プルリクエストまで
+# Git&GitHubの使い方
 
-# Github Gitとは何か -What is Git and GitHub-
-*What is Git?* :　<https://tcd-theme.com/2019/12/what-is-git.html?gclid=CjwKCAjw2OiaBhBSEiwAh2ZSP3-Y5SFGOXhk6btMOWm2A64TKsL3Zkhc03IFZI35CziB9E27oCcaPhoC024QAvD_BwE>
-*What is Github?* : <https://github.co.jp/>
+GitやGitHubの概念から、実際の使い方までを解説します。
 
-## 新規ファイルを「C:\xampp\htdocs\新規ファイル」 というような構成で作成
-リモートリポジトリのファイル(github上のファイル)を取り込むために、新規ファイルを作成してください。
+## Github Gitとは何か
 
-## GitHub上のファイルを、ローカル(My PC)に取り込む -How to clone remote-repo-file-
-まずgithub上のファイルを取り込んで作業を行いたい場合、「git clone」コマンドを使います。
-URLには、GitHubの[code]から[https]の下記に指定されている。
+大雑把に言うと、Gitはバージョン管理システム、GitHubはコード共有を行うサービスです。実際の仕組みについては以下のURL記事を要参照です。これ以降の説明は、**基本概念を理解していることを前提**として進んでいきます。
 
-```
-$ git clone "git-hub-code-url"
-```
+[【初心者向け】Gitとは何なのか。基本用語やその仕組みをまとめています。](https://tcd-theme.com/2019/12/what-is-git.html?gclid=CjwKCAjw2OiaBhBSEiwAh2ZSP3-Y5SFGOXhk6btMOWm2A64TKsL3Zkhc03IFZI35CziB9E27oCcaPhoC024QAvD_BwE)
 
-## 初期ブランチである、【master】ブランチに遷移　※(master)が表示されないとき
-バージョン管理を行っているファイルは"HEW_IH12_5"に遷移します。*ctrl+@*から、新規ファイルの*git bash*に入ってください
+[Github公式サイト](https://github.co.jp/)
 
-```
-$ cd HEW_IH12_5
-```
+## Git-flow GitHub-flowを理解する
 
-## ※Git初期設定が行っていない場合 -If you have not completed the initial setup of Git-
-gitの初期設定が終わっていない場合、正常にaddやcommitが使えない可能性があります。
-そのため、githubにアカウント登録した際のuserNameとemailをconfigファイルに登録する必要があります。
+アプリケーション開発を行う中で、Gitを用いた開発手法はいくつか存在します。Git-flowやGitHub-flowはその代表となるものですので覚えておきましょう。どちらを用いるかに正解はなく、アプリケーション開発の規模に応じて使い分けることが必要です。
 
-```
-$ git config --global user.name "github-userName"
-```
-```
-$ git config --global user.email github@email
+[【Git】ブランチ運用ルール「Git-flow」と「GitHub Flow」](https://supersoftware.jp/tech/20221021/17928/)
+
+## ※Git初期設定が行っていない場合
+
+Gitの初期設定が終わっていない場合、正常にpushコマンドが使えない可能性があります。
+そのため、GitHubにアカウント登録した際に入力したユーザー名とEmailをGitのconfigファイルに登録する必要があります。
+
+```shell
+git config --global user.name "${github-userName}"
 ```
 
-**Gitをvscodeで使用する場合は以下も入力**
-
-```
-$ git config --globa code.editor "code --wait"
+```shell
+git config --global user.email "${github-email}"
 ```
 
-## ローカルmasterブランチに開発用のブランチを取り込む-How to git pull-
-今回は「developブランチ」を取り込むことを前提とします。
-ブランチを取り込む際は「git pull」コマンドを用います。
+## GitHub上にあるリモートリポジトリをクローンする
 
-```
-$ git pull origin develop(取り込みたいブランチ名)
-```
+まずGitHub上にあるプロジェクトを取り込む場合、**git clone**コマンドを使います。
+Httpsを用いてクローンをする場合は、GitHubリポジトリの[code]から[https]の下記に指定されているURLをコピーして、ローカルで以下のコマンドを実行してください。
 
-## masterブランチから枝わかれさせる(ブランチを切る)-How to create branch-
-ファイルを取り込むことができましたが、masterブランチ上で作業を行ってはいけません。
-masterブランチから枝分かれをさせ、開発用ブランチを作成しましょう。
-方法は「git checkout」コマンドに「-b」という引数を渡します(覚え方は-ブランチのb) 
-
-```
-$ git checkout -b create-git-branch
+```shell
+git clone "${git-hub-repo-url}"
 ```
 
-ここのcreate-gitbrachの部分は
-- create_header
-- dev_login
-- feature_edit
-といった**何を作っているのか一目でわかる**ブランチ名にしましょう
-このコマンドを入力したら、
+## クローンしたリポジトリに移動
 
-## 開発
-*workTree* → add → commit 
+クローン後、ローカルリポジトリに移動します。linuxのcdコマンドで該当するディレクトリに遷移してください。
+
+```shell
+cd "${local-repo-name}"
+```
+
+<!-- ## ローカルブランチにリモートブランチの変更分を取り込む
+
+開発が進んでいく中で、リモートブランチの変更分をローカルブランチに取り込みたい場合があります。その際は**git pull**コマンドを用います。
+
+```shell
+git pull origin ${remote-bransh}
+``` -->
+
+## 開発の流れ
+
+今回はGit-flowを用いた開発手法での実装を行っていきます。
+
+### 前提条件
+
+- リモートブランチとしてmain, developブランチが存在している
+- リモートのdevelopブランチが、リモートのmainブランチよりも作業が進んでいる。(コミットが進んでいる)
+  
+## developブランチを作成&チェックアウトする
+
+クローン後、mainブランチにいると思うので、developブランチにチェックアウトしましょう。このdevelopブランチは下記のコマンドで作成し、developブランチに移動します。
+
+```shell
+git switch -c develop
+```
+
+作業ブランチについては、どのような開発を行っているのかというのが**ー目でわかるようなブランチ名**にしてください。
+
+## リモートリポジトリのdevelopブランチの変更分を取り込む
+
+リモートリポジトリのコミットが、mainブランチよりも進んでいる場合、**git pull**コマンドを用いて変更分を取り込みます。
+
+```shell
+git pull origin develop
+```
+
+## 作業ブランチを作成し、チェックアウトする
+
+**workTree** → add → commit
+
+ここまで来たら、作業ブランチを作成しましょう。与えられたタスクに関連して、**feature/${any-branch-name}**という名前のブランチを作成しましょう。ブランチ名は作業目的が誰でもわかるような名前にしましょう。
+
+```shel
+git switch -c ${any-branch-name}
+```
 
 ここまで来たら、開発を開始できます。
 
 ## ファイル情報をステージングする
-workTree → *add* → commit 
 
-一通り開発を行ったら、ステージングしましょう。
-ステージングとは、Git commitする前の事前準備です。add をしてから commitする必要があります。
- 
-**全ファイルステージング**
+workTree → **add** → commit
 
-```
-$ git add .
-```
-**対象ファイルをステージング**
+一通り開発を行ったら、コミット対象となる変更分をステージングします。
 
-```
-$ git add パス名
+### 全ファイルステージング
+
+```shell
+git add .
 ```
 
-## ファイルをコミットする。
-workTree → add → *commit*  
+### 対象ファイルをステージング
+
+```shell
+git add ${file-path}
+```
+
+## ファイルをコミットする
+
+workTree → add → **commit**  
 
 コミットを行うことで、そこまでのファイルの変更点をスナップショットで保存することができます。
 
-**コマンドだけで行う場合**
+### コミットメッセージを指定してコミットを行う場合
 
-```
-$ git commit -m "コミットメッセージ"
-```
-
-**楽に行う場合**
-
-```
-$ git commit
+```shell
+git commit -m "${commit-message}"
 ```
 
-コミットメッセージは
-- create ○○
-- dev ○○
-など、わかりやすいメッセージにしましょう
+### 任意のエディタでコミットメッセージを指定する場合
 
-## GitHub(リモートリポジトリ)にローカルブランチのコミットをアップロードする-How to push commit-info-
-GitHub(remote-repo)に積み重ねたコミットをアップロードする場合は以下の通りです。
+リモートブランチの変更分を取り込む場合や、コンフリクトを起こした場合は、以下のコマンドがおすすめです。
 
+```shell
+git commit
 ```
-$ git push origin branch名
+
+コミットメッセージはブランチ名の前にprefixをつけるのをおすすめします。
+
+## リモートリポジトリに作業ブランチをアップロードする
+
+リモートリポジトリ(GitHub)に作業ブランチをpushする場合は以下の通りです。
+
+```shell
+git push origin ${any-branch-name}
 ```
 
 アップロード済みの既存リポジトリにpushする場合でも同様のコマンドを実行してください。
 
-## ブランチを切り替える-How to change branch-
-ブランチを切り替えた場合は以下のコマンドを実行します。
+## developブランチに戻る
 
-```
-$ git checkout 移動したいbranch名
+ブランチをdevelopに切り替える方法は以下のとおりです。
+
+```shell
+git switch develop
 ```
 
 ※現在作業しているブランチ上でcommitが完了していない場合、エラーを吐きます。**git stash**コマンドなど実行し、変更を退避してからcheckoutを行ってください。
 
 ## ブランチの削除-How to delete branch-
+
 ブランチの削除は対象ブランチから離れて実行してください。
 
-```
-$ git branch -d branch名
+```shell
+git branch -D branch名
 ```
 
 でできますが、実行できない場合は引数を*-D*に変更してください。
