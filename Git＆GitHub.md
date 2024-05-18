@@ -132,6 +132,7 @@ git commit
 ```
 
 コミットメッセージはブランチ名の前にprefixをつけるのをおすすめします。
+
 [【Git】コミットメッセージの先頭につけた方が良い単語リスト- prefix集 -](https://qiita.com/muranakar/items/20a7927ffa63a5ca226a)
 
 ## リモートリポジトリに作業ブランチをアップロードする
